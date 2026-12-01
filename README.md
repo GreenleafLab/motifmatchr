@@ -8,6 +8,38 @@
 
 motifmatchr is an R package for fast motif matching, using C++ code from the MOODS library. The MOODS library was developed by Pasi Rastas, Janne Korhonen, and Petri Martinmäki. The core C++ library from MOODs version MOODS 1.9.3 code has been included in this repository. 
 
+## ⚠️ Important: background correction bug fixed in 1.36.1 / 1.37.1
+
+Versions of motifmatchr before **1.36.1** (Bioconductor 3.24 release) and
+**1.37.1** (Bioconductor devel) contain an error in how motifs are adjusted for
+background nucleotide composition. The correction was applied with the wrong
+sign, so bases that are common in the background were rewarded instead of
+penalised. This affects which motif matches are called and their scores.
+
+**Who is affected:** any analysis using a non-uniform background, including the
+default `bg = "subject"`. Results using `bg = "even"` with standard motif
+collections (e.g. JASPAR via TFBSTools) are not affected. Because motifmatchr
+provides motif matching for chromVAR, Signac, ArchR and other tools, results
+from those workflows are affected too.
+
+**What to do:** update motifmatchr and re-run motif matching, particularly
+where motif results are central to your conclusions:
+
+``` r
+BiocManager::install("motifmatchr")
+packageVersion("motifmatchr")  # should be >= 1.36.1
+```
+
+This release also fixes PWMs supplied as frequency matrices, which were
+previously scored without log transformation or background correction.
+
+The error was identified and reported by Juliane Rohland, Zhisong He and
+Barbara Treutlein (ETH Zürich) in
+[#13](https://github.com/GreenleafLab/motifmatchr/issues/13). Their note with a
+detailed analysis of the impact on downstream results will be linked here once
+it is published. For technical details of the fix, see
+[#14](https://github.com/GreenleafLab/motifmatchr/pull/14).
+
 ## Note on recent function name changes
 
 The motifmatchr package recently changed to switch over to camelCase from snake_case.  All exported functions now use camelCase, e.g. `match_motifs` is now `matchMotifs`. If following the current documentation but using an earlier version of the package, either update the package or be aware of the discrepancy. This change was made to comply with Bioconductor naming preferences.    
