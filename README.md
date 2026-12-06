@@ -40,10 +40,6 @@ detailed analysis of the impact on downstream results will be linked here once
 it is published. For technical details of the fix, see
 [#14](https://github.com/GreenleafLab/motifmatchr/pull/14).
 
-## Note on recent function name changes
-
-The motifmatchr package recently changed to switch over to camelCase from snake_case.  All exported functions now use camelCase, e.g. `match_motifs` is now `matchMotifs`. If following the current documentation but using an earlier version of the package, either update the package or be aware of the discrepancy. This change was made to comply with Bioconductor naming preferences.    
-
 ## Installation
 
 Installation is easiest using the devtools package. The function `install_github` will install the package.
